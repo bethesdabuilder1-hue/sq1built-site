@@ -423,3 +423,8 @@ picture{display:contents}
 [data-bg="wildcat_dusk.jpg"]{background-image:url("/img/resp/wildcat_dusk-1600.webp")}
 }
 }
+#inquiry{scroll-margin-top:90px}
+
+/* Frederick lot CTA only: .overview a was painting the label bronze on the ink button. */
+a.btn.lot-cta{color:#fff;border-bottom-color:transparent}
+a.btn.lot-cta:hover{color:var(--ink);background:transparent}
