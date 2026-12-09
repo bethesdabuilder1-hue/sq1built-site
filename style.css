@@ -68,6 +68,9 @@ header.scrolled .menu .inquire{border-color:var(--ink)}
 .press .names span{font-size:clamp(17px,2vw,23px);color:var(--muted);letter-spacing:.04em}
 .names a{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,29px);font-weight:500;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--bronze2);padding-bottom:2px;transition:.25s}
 .names a:hover{color:var(--bronze)}
+.where-note{text-align:center;max-width:42ch;margin:28px auto 0;color:var(--ink2);font-size:15.5px;line-height:1.6}
+.where-note a{color:var(--bronze);border-bottom:1px solid var(--bronze2);padding-bottom:1px}
+.where-note a:hover{color:var(--ink)}
 
 /* DISCRETION + CTA + FOOTER */
 .disc{background:var(--cream);text-align:center;padding:92px 0}
@@ -142,6 +145,7 @@ footer a:hover{color:#fff}
 .overview{padding:96px 0 80px}
 .narrow{max-width:780px;margin:0 auto}
 .overview .lead{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.6vw,30px);line-height:1.4;color:var(--ink);margin:14px 0 22px}
+.overview h3.faq-q{font-size:clamp(22px,2.4vw,28px);margin:28px 0 8px;color:var(--ink);line-height:1.2}
 .overview p{margin-bottom:16px;color:var(--ink2)}
 .factwrap{border-top:1px solid var(--line);margin-top:44px;padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .factwrap h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px}
@@ -182,6 +186,7 @@ footer a:hover{color:#fff}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,5,.3) 0%,rgba(8,7,5,.1) 45%,rgba(8,7,5,.8) 100%)}
 .page-hero .inner{position:relative;z-index:2;color:#fff;padding-bottom:56px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 .page-hero h1{font-size:clamp(40px,6vw,76px);color:#fff;margin-top:12px}
+.page-hero h1.fit{font-size:clamp(30px,6.4vw,62px);max-width:16ch;line-height:1.06}
 .page-hero .eyebrow{color:var(--bronze2)}
 .srow{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:520px}
 .srow .simg{background-size:cover;background-position:center;min-height:360px}
@@ -189,6 +194,7 @@ footer a:hover{color:#fff}
 .srow:nth-child(even) .simg{order:2}
 .srow .stext h2{font-size:clamp(28px,3.4vw,42px);margin:14px 0 16px}
 .srow .stext p{color:var(--ink2);max-width:48ch}
+.srow .stext a{border-bottom:1px solid currentColor}
 .srow.dark{background:var(--ink)}
 .srow.dark .stext h2{color:#fff}
 .srow.dark .stext p{color:rgba(247,243,236,.82)}
