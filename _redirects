@@ -25,10 +25,6 @@ http://www.sq1built.com/* https://sq1built.com/:splat 301!
 /blue-ridge.html /blue-ridge 301!
 /condominium-renovations.html /condominium-renovations 301!
 /contact.html /contact 301!
-# Parameterized contact URLs are the same page. Fold them into the canonical URL.
-/contact location=:location /contact 301!
-/contact topic=:topic /contact 301!
-/contact from=:from /contact 301!
 /cumulus-house.html /cumulus-house 301!
 /custom-homes.html /custom-homes 301!
 /frederick-md-custom-home-builder.html /frederick-md-custom-home-builder 301!
