@@ -1,3 +1,8 @@
+https://pureformbuilders.com/*      https://sq1built.com/  301!
+https://www.pureformbuilders.com/*  https://sq1built.com/  301!
+http://pureformbuilders.com/*       https://sq1built.com/  301!
+http://www.pureformbuilders.com/*   https://sq1built.com/  301!
+
 # Old domain alias -> primary domain (forced, so this host never serves duplicate pages)
 https://sq1developmentgroup.com/* https://sq1built.com/:splat 301!
 https://www.sq1developmentgroup.com/* https://sq1built.com/:splat 301!
