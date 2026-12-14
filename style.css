@@ -62,6 +62,7 @@ header.scrolled .menu .inquire{border-color:var(--ink)}
 
 /* STRIPS */
 .strip{padding:72px 0;border-top:1px solid var(--line)}
+.strip h2{text-align:center;font-size:clamp(30px,4vw,46px);margin:0 0 28px}
 .strip h3{text-align:center;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:32px}
 .names{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px}
 .names span{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.3vw,29px);color:var(--ink2);font-weight:500}
@@ -194,8 +195,17 @@ footer a:hover{color:#fff}
 @media(max-width:680px){.awarditem{grid-template-columns:1fr;gap:10px}}
 .about-narrow{max-width:760px;margin:0 auto;padding:0 40px}
 .about-narrow .lead{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,34px);line-height:1.35;margin:16px 0 26px;color:var(--ink)}
+.about-narrow h2{font-size:clamp(32px,4vw,46px);margin:8px 0 18px;line-height:1.1}
 .about-narrow h3{font-size:24px;margin:40px 0 12px}
 .about-narrow p{margin-bottom:16px;color:var(--ink2)}
+.about-narrow ul.points{list-style:none;margin:8px 0 22px;padding:0}
+.about-narrow ul.points li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2);line-height:1.6}
+.about-narrow ul.points b{color:var(--ink)}
+.page-hero .hero-lead{max-width:46ch;font-size:clamp(16px,1.5vw,18px);line-height:1.5;margin-top:16px;color:#fff}
+.cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .fine{margin-top:22px;font-size:15px;color:rgba(255,255,255,.86)}
+.cta .fine a{border-bottom:1px solid rgba(255,255,255,.4)}
+.psec h2.center{text-align:center;font-size:clamp(30px,4vw,46px);margin:0 0 28px}
 .pullquote{background:var(--ink);color:#fff;text-align:center;padding:90px 0}
 .pullquote p{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.2vw,40px);max-width:24ch;margin:0 auto;line-height:1.3}
 
