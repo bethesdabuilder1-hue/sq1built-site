@@ -29,7 +29,28 @@ header.scrolled .menu a{color:var(--ink2);text-shadow:none}
 .menu a:hover{color:var(--bronze2)}
 .menu .inquire{border:1px solid rgba(255,255,255,.55);padding:9px 20px}
 header.scrolled .menu .inquire{border-color:var(--ink)}
-@media(max-width:880px){.menu a:not(.inquire){display:none}}
+.menu-btn{display:none;appearance:none;-webkit-appearance:none;background:transparent;border:0;margin:0;padding:0;width:44px;height:44px;flex-shrink:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;color:rgba(255,255,255,.9);touch-action:manipulation}
+.menu-btn span{display:block;width:20px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
+header.scrolled .menu-btn{color:var(--ink2)}
+header.menu-open{background:rgba(252,250,245,.97);box-shadow:0 1px 0 var(--line)}
+header.menu-open .menu-btn,header.menu-open .menu a{color:var(--ink2);text-shadow:none}
+header.menu-open .menu .inquire{border-color:var(--ink)}
+header.menu-open .logo .lw{display:none}
+header.menu-open .logo .lb{display:block}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:1px solid var(--bronze2);outline-offset:3px}
+.site-menu{display:none}
+@media(max-width:880px){
+  .menu{gap:12px}
+  .menu a:not(.inquire){display:none}
+  .menu-btn{display:flex}
+  .site-menu.is-open{display:flex;position:fixed;inset:0;z-index:40;background:var(--ink);flex-direction:column;justify-content:center;padding:112px 36px 48px;padding-top:max(112px,calc(env(safe-area-inset-top) + 88px));overflow:auto}
+  .site-menu a{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,9vw,48px);line-height:1.15;color:var(--cream);display:flex;align-items:center;min-height:64px;padding:6px 0;border-bottom:1px solid rgba(247,243,236,.14)}
+  .site-menu a:hover,.site-menu a:focus{color:var(--bronze2)}
+  body.menu-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;background-size:cover;background-position:center}
