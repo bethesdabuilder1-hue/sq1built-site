@@ -47,6 +47,7 @@ header.scrolled .menu .inquire{border-color:var(--ink)}
 .mcap .eyebrow{color:var(--bronze2)}
 .mcap h2{font-size:clamp(34px,5vw,62px);color:#fff;margin:10px 0 8px}
 .mcap .mmeta{font-size:15px;color:rgba(255,255,255,.92);letter-spacing:.02em}
+.mcap .render-cap{margin:12px 0 0;font-size:13px;letter-spacing:.04em;color:#fff}
 .mcap .mlink{display:inline-block;margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--bronze2);padding-bottom:4px;color:#fff}
 
 /* STATEMENT / SECTIONS */
@@ -372,6 +373,7 @@ picture{display:contents}
 [data-bg="t_pool-house.jpg"]{background-image:url("/img/t_pool-house.jpg")}
 [data-bg="t_rock-creek-house.jpg"]{background-image:url("/img/t_rock-creek-house.jpg")}
 [data-bg="t_wildcat.jpg"]{background-image:url("/img/t_wildcat.jpg")}
+[data-bg="three-notes-rendering-front.jpg"]{background-image:url("/img/three-notes-rendering-front.jpg")}
 [data-bg="wildcat-mountain/hero.jpg"]{background-image:url("/img/wildcat-mountain/hero.jpg")}
 [data-bg="wildcat.jpg"]{background-image:url("/img/wildcat.jpg")}
 [data-bg="wildcat_dusk.jpg"]{background-image:url("/img/wildcat_dusk.jpg")}
@@ -413,6 +415,7 @@ picture{display:contents}
 [data-bg="t_pool-house.jpg"]{background-image:url("/img/resp/t_pool-house-820.webp")}
 [data-bg="t_rock-creek-house.jpg"]{background-image:url("/img/resp/t_rock-creek-house-820.webp")}
 [data-bg="t_wildcat.jpg"]{background-image:url("/img/resp/t_wildcat-820.webp")}
+[data-bg="three-notes-rendering-front.jpg"]{background-image:url("/img/resp/three-notes-rendering-front-2000.webp")}
 [data-bg="wildcat-mountain/hero.jpg"]{background-image:url("/img/resp/wildcat-mountain/hero-1600.webp")}
 [data-bg="wildcat.jpg"]{background-image:url("/img/resp/wildcat-1920.webp")}
 [data-bg="wildcat_dusk.jpg"]{background-image:url("/img/resp/wildcat_dusk-2200.webp")}
@@ -436,6 +439,7 @@ picture{display:contents}
 [data-bg="svc_condo.jpg"]{background-image:url("/img/resp/svc_condo-1024.webp")}
 [data-bg="svc_newconst.jpg"]{background-image:url("/img/resp/svc_newconst-1024.webp")}
 [data-bg="svc_precon.jpg"]{background-image:url("/img/resp/svc_precon-1024.webp")}
+[data-bg="three-notes-rendering-front.jpg"]{background-image:url("/img/resp/three-notes-rendering-front-1024.webp")}
 [data-bg="wildcat-mountain/hero.jpg"]{background-image:url("/img/resp/wildcat-mountain/hero-1024.webp")}
 [data-bg="wildcat.jpg"]{background-image:url("/img/resp/wildcat-1024.webp")}
 [data-bg="wildcat_dusk.jpg"]{background-image:url("/img/resp/wildcat_dusk-1024.webp")}
