@@ -147,6 +147,10 @@ footer a:hover{color:#fff}
 .proj-hero .eyebrow{color:var(--bronze2)}
 .proj-hero h1{font-size:clamp(38px,6vw,80px);color:#fff;margin-top:8px}
 .proj-hero .cap .meta{font-size:15px;color:rgba(255,255,255,.92);margin-top:8px}
+.proj-hero.has-photo .hero-media{position:absolute;inset:0;z-index:0;display:block}
+.proj-hero.has-photo .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.proj-hero.has-photo::after{z-index:1}
+.proj-hero .cap .hero-cap{margin-top:12px;font-size:13px;letter-spacing:.04em;color:#fff}
 .overview{padding:96px 0 80px}
 .narrow{max-width:780px;margin:0 auto}
 .overview .lead{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.6vw,30px);line-height:1.4;color:var(--ink);margin:14px 0 22px}
