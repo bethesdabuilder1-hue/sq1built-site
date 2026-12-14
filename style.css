@@ -501,3 +501,18 @@ a.btn.lot-cta:hover{color:var(--ink);background:transparent}
 .sq1-reviews .sq1-more{text-align:center;margin-top:56px}
 .sq1-reviews .sq1-more a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9A7B43;border-bottom:1px solid #C9A86A;padding-bottom:4px;text-decoration:none}
 @media(max-width:880px){.sq1-reviews .sq1-grid{grid-template-columns:1fr;gap:40px}.sq1-reviews{padding:72px 0}}
+
+/* Photo enlarge. Gradient overlays sit above the picture, so taps pass through to the image. Captions stay on top. */
+.page-hero.has-photo::after,
+.mband.has-photo::after,
+.proj-hero.has-photo::after{pointer-events:none}
+img.can-enlarge{cursor:zoom-in;touch-action:manipulation}
+.pbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(12,11,9,.94);padding:max(12px,env(safe-area-inset-top)) 64px max(12px,env(safe-area-inset-bottom));touch-action:none}
+.pbox[hidden]{display:none}
+.pbox-img{max-width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);object-fit:contain;display:block}
+.pbox-x,.pbox-prev,.pbox-next{position:absolute;width:44px;height:44px;border:0;background:transparent;color:#fff;font:28px/1 'Inter',sans-serif;cursor:pointer;padding:0}
+.pbox-x{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+.pbox-prev{left:max(6px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
+.pbox-next{right:max(6px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
+.pbox-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.pbox{padding-left:48px;padding-right:48px}}
