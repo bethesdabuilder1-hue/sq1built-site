@@ -24,58 +24,69 @@
     }
   }
 
-  function capture() {
-    var data = read();
-    var paramsPresent = param("utm_source") || param("utm_medium") || param("utm_campaign");
-    if (!data) {
-      var referrer = document.referrer || "";
-      data = {
-        landing_page: window.location.href,
-        referrer_url: referrer,
-        utm_source: param("utm_source"),
-        utm_medium: param("utm_medium"),
-        utm_campaign: param("utm_campaign")
-      };
-      write(data);
-      return data;
+  function sameOrigin(url) {
+    try {
+      return new URL(url, window.location.href).origin === window.location.origin;
+    } catch (e) {
+      return false;
     }
-    if (paramsPresent) {
-      if (param("utm_source")) data.utm_source = param("utm_source");
-      if (param("utm_medium")) data.utm_medium = param("utm_medium");
-      if (param("utm_campaign")) data.utm_campaign = param("utm_campaign");
-      write(data);
-    }
-    if (!data.referrer_url && document.referrer) {
-      try {
-        var ref = new URL(document.referrer);
-        if (ref.origin === window.location.origin) {
-          data.referrer_url = document.referrer;
-          write(data);
-        }
-      } catch (e) {}
-    }
-    return data;
   }
 
-  function fill(data) {
-    data = data || read() || capture();
-    for (var i = 0; i < FIELDS.length; i++) {
-      var name = FIELDS[i];
-      var nodes = document.querySelectorAll('input[name="' + name + '"]');
-      for (var j = 0; j < nodes.length; j++) {
-        nodes[j].value = data[name] || "";
+  var data = read();
+  var paramsPresent = param("utm_source") || param("utm_medium") || param("utm_campaign");
+
+  if (!data) {
+    data = {
+      landing_page: window.location.href,
+      referrer_url: document.referrer || "",
+      utm_source: param("utm_source"),
+      utm_medium: param("utm_medium"),
+      utm_campaign: param("utm_campaign")
+    };
+    write(data);
+  } else {
+    var changed = false;
+    if (document.referrer && sameOrigin(document.referrer)) {
+      data.referrer_url = document.referrer;
+      changed = true;
+    }
+    if (paramsPresent) {
+      ["utm_source", "utm_medium", "utm_campaign"].forEach(function (name) {
+        var value = param(name);
+        if (value && data[name] !== value) {
+          data[name] = value;
+          changed = true;
+        }
+      });
+    }
+    if (changed) write(data);
+  }
+
+  function fillForms() {
+    var forms = document.querySelectorAll("form");
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      for (var j = 0; j < FIELDS.length; j++) {
+        var name = FIELDS[j];
+        var input = form.querySelector('input[name="' + name + '"]');
+        if (!input) {
+          input = document.createElement("input");
+          input.type = "hidden";
+          input.name = name;
+          form.appendChild(input);
+        }
+        input.value = data[name] || "";
       }
     }
   }
 
-  var data = capture();
-  window.sq1AttributionFill = function () { fill(read() || data); };
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { fill(data); });
+    document.addEventListener("DOMContentLoaded", fillForms);
   } else {
-    fill(data);
+    fillForms();
   }
 
-  document.addEventListener("submit", function () { fill(read() || data); }, true);
+  document.addEventListener("reset", function () {
+    setTimeout(fillForms, 0);
+  }, true);
 })();
