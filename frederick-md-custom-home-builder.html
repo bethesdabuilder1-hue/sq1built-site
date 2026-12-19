@@ -38,7 +38,8 @@
   </div>
 </header>
 
-<section class="page-hero" data-bg="hero.jpg">
+<section class="page-hero has-photo">
+  <picture class="hero-media"><source type="image/webp" srcset="/img/resp/hero-1024.webp 1024w, /img/resp/hero-1600.webp 1600w, /img/resp/hero-2000.webp 2000w" sizes="100vw"><img decoding="async" fetchpriority="high" src="./img/hero.jpg" alt="Blue Ridge House in Middleburg, Virginia, a steel and glass house above the valley" width="2000" height="1334"></picture>
   <div class="wrap inner">
     <div class="eyebrow">Square One Development Group &middot; Frederick, MD</div>
     <h1 class="fit">Custom Home Builder in Frederick, MD</h1>
@@ -177,6 +178,7 @@
   const onScroll=()=>hdr.classList.toggle('scrolled',window.scrollY>40);
   window.addEventListener('scroll',onScroll);onScroll();
 </script>
+<script src="/attribution.js" defer></script>
 <script src="/lightbox.js" defer></script>
 <script src="/nav.js" defer></script>
 </body>
