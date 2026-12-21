@@ -212,16 +212,16 @@ footer a:hover{color:#fff}
 .projnav{display:flex;justify-content:center;gap:20px;padding:80px 0}
 
 /* RECOGNITION */
-.awardlist{max-width:940px;margin:0 auto;padding:0 40px}
-.awarditem{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:28px}
-.awarditem .an{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
-.awarditem .aa{font-size:13px;color:var(--muted);margin-top:2px}
-.awarditem ul{list-style:none}
-.awarditem li{font-size:14px;line-height:1.5;margin-bottom:9px;padding-left:16px;position:relative;color:var(--ink2)}
-.awarditem li::before{content:"•";position:absolute;left:0;color:var(--bronze)}
-.awarditem a{color:var(--bronze);border-bottom:1px solid transparent}
-.awarditem a:hover{border-color:var(--bronze)}
-@media(max-width:680px){.awarditem{grid-template-columns:1fr;gap:10px}}
+.recoglist{max-width:940px;margin:0 auto;padding:0 40px}
+.recogitem{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:28px}
+.recogitem .an{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+.recogitem .aa{font-size:13px;color:var(--muted);margin-top:2px}
+.recogitem ul{list-style:none}
+.recogitem li{font-size:14px;line-height:1.5;margin-bottom:9px;padding-left:16px;position:relative;color:var(--ink2)}
+.recogitem li::before{content:"•";position:absolute;left:0;color:var(--bronze)}
+.recogitem a{color:var(--bronze);border-bottom:1px solid transparent}
+.recogitem a:hover{border-color:var(--bronze)}
+@media(max-width:680px){.recogitem{grid-template-columns:1fr;gap:10px}}
 .about-narrow{max-width:760px;margin:0 auto;padding:0 40px}
 .about-narrow .lead{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,34px);line-height:1.35;margin:16px 0 26px;color:var(--ink)}
 .about-narrow h2{font-size:clamp(32px,4vw,46px);margin:8px 0 18px;line-height:1.1}
