@@ -81,8 +81,8 @@
       <label>Estimated timeline
         <select name="timeline">
           <option>Just exploring</option>
-          <option>0–6 months</option>
-          <option>6–12 months</option>
+          <option>0 to 6 months</option>
+          <option>6 to 12 months</option>
           <option>12+ months</option>
         </select>
       </label>
@@ -91,6 +91,30 @@
       <label>Location<input type="text" name="location" id="location" placeholder="City, state"></label>
       <label>Architect (if selected)<input type="text" name="architect"></label>
     </div>
+    <div class="ffield">
+      <label for="budget">Estimated project budget</label>
+      <select id="budget" name="budget" required>
+        <option value="" disabled selected>Select a range</option>
+        <option>Under $350K</option>
+        <option>$350K to $500K</option>
+        <option>$500K to $1M</option>
+        <option>$1M to $2M</option>
+        <option>$2M+</option>
+        <option>Not sure yet</option>
+      </select>
+      <p class="fhelp">A rough range is fine. It helps us know if we are the right fit before we talk.</p>
+      <input type="hidden" name="Estimated budget" id="estimated-budget-email" value="Not answered">
+    </div>
+    <fieldset class="ffield fchoiceset">
+      <legend>Working with an architect?</legend>
+      <div class="fchoices">
+        <label class="fchoice"><input type="radio" name="working-with-architect" value="Yes"> Yes</label>
+        <label class="fchoice"><input type="radio" name="working-with-architect" value="Looking for one"> Looking for one</label>
+        <label class="fchoice"><input type="radio" name="working-with-architect" value="No"> No</label>
+      </div>
+      <p class="fhelp">Most of our homes start with an architect.</p>
+      <input type="hidden" name="Working with an architect" id="working-with-architect-email" value="Not answered">
+    </fieldset>
     <label>Message<textarea name="message" rows="5"></textarea></label>
     <button type="submit" class="btn">Start a Conversation</button>
     <p id="thanks" class="cthanks" role="status" aria-live="polite">Thank you, we'll be in touch shortly.</p>
@@ -104,15 +128,15 @@
     <div class="sq1-grid">
       <figure>
         <blockquote><p>&ldquo;From collaborative pre-construction analysis to finessing critical details, they managed every aspect of building assembly, producing a standalone result that speaks for itself.&rdquo;</p></blockquote>
-        <figcaption>&ndash; G.F., Google review</figcaption>
+        <figcaption>G.F., Google review</figcaption>
       </figure>
       <figure>
         <blockquote><p>&ldquo;They work really well with architects and clients, with strong communication, attention to detail, and a focus on understanding the design vision from start to finish.&rdquo;</p></blockquote>
-        <figcaption>&ndash; T.W., Google review</figcaption>
+        <figcaption>T.W., Google review</figcaption>
       </figure>
       <figure>
         <blockquote><p>&ldquo;Their attention to detail, commitment to craftsmanship, and ability to execute complex designs at a high level truly set them apart.&rdquo;</p></blockquote>
-        <figcaption>&ndash; C.T., Google review</figcaption>
+        <figcaption>C.T., Google review</figcaption>
       </figure>
     </div>
   </div>
@@ -169,8 +193,36 @@
     if (loc) loc.placeholder = "Town or lot location";
     if (message) message.placeholder = "Any plans or drawings you have, and when you'd like to build.";
   }
+  // topic=adu is recorded on source-page above, including links from the Frederick ADU page.
+  var budget = document.getElementById("budget");
+  var budgetEmail = document.getElementById("estimated-budget-email");
+  var architectEmail = document.getElementById("working-with-architect-email");
+  var budgetError = 'Please pick a budget range, or choose "Not sure yet."';
+  function selectedArchitect() {
+    var checked = document.querySelector('input[name="working-with-architect"]:checked');
+    return checked ? checked.value : "";
+  }
+  function syncInquiryEmailFields() {
+    if (budgetEmail) budgetEmail.value = (budget && budget.value) ? budget.value : "Not answered";
+    if (architectEmail) architectEmail.value = selectedArchitect() || "Not answered";
+  }
+  if (budget) {
+    budget.addEventListener("invalid", function () {
+      budget.setCustomValidity(budget.value ? "" : budgetError);
+    });
+    budget.addEventListener("change", function () {
+      budget.setCustomValidity("");
+      syncInquiryEmailFields();
+    });
+  }
+  document.querySelectorAll('input[name="working-with-architect"]').forEach(function (input) {
+    input.addEventListener("change", syncInquiryEmailFields);
+  });
+  syncInquiryEmailFields();
   // Submit in place so the thank-you shows only after Netlify accepts the POST.
   // Posts to /contact (a 200 page, not the 301 on /contact.html) so the submission is not dropped.
+  // Netlify Forms emails every submitted field. The hidden "Estimated budget" and
+  // "Working with an architect" inputs are what put those two lines in the inquiry email.
   var form = document.getElementById("inquiry");
   if (form && window.fetch && window.FormData && window.URLSearchParams) {
     form.addEventListener("submit", function (e) {
@@ -180,6 +232,12 @@
       var btn = form.querySelector("button[type=submit]");
       thanks.classList.remove("is-shown");
       err.classList.remove("is-shown");
+      if (budget && !budget.value) {
+        budget.setCustomValidity(budgetError);
+        budget.reportValidity();
+        return;
+      }
+      syncInquiryEmailFields();
       if (btn) btn.disabled = true;
       fetch("/contact", {
         method: "POST",
@@ -188,6 +246,8 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         form.reset();
+        if (budget) budget.setCustomValidity("");
+        syncInquiryEmailFields();
         thanks.classList.add("is-shown");
       }).catch(function () {
         err.classList.add("is-shown");

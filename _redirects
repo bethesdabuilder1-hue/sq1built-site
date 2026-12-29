@@ -22,6 +22,7 @@ http://www.sq1built.com/* https://sq1built.com/:splat 301!
 # Edge-function source is not a page. Force 404 so it is not crawled as a 200.
 /netlify/* /404.html 404!
 /about.html /about 301!
+/adu-builder-frederick-md.html /adu-builder-frederick-md 301!
 /alexandria-custom-home-builder.html /alexandria-custom-home-builder 301!
 /architect-led-construction.html /architect-led-construction 301!
 /arlington-custom-home-builder.html /arlington-custom-home-builder 301!
@@ -58,6 +59,7 @@ http://www.sq1built.com/* https://sq1built.com/:splat 301!
 /middleburg-custom-home-builder /middleburg-va-custom-home-builder 301!
 /middleburg-custom-home-builder.html /middleburg-va-custom-home-builder 301!
 /journal/building-an-architect-designed-home-middleburg-the-plains-va.html /journal/building-an-architect-designed-home-middleburg-the-plains-va 301!
+/journal/renovate-vs-tear-down-bethesda-alexandria-washington-dc.html /journal/renovate-vs-tear-down-bethesda-alexandria-washington-dc 301!
 /haymarket-custom-home-builder.html /haymarket-custom-home-builder 301!
 /haymarket-modern-home.html /haymarket-modern-home 301!
 /ontario.html /ontario 301!
