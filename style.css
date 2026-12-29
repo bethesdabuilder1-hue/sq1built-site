@@ -296,6 +296,13 @@ footer a:hover{color:#fff}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--bronze)}
 .cform .btn{align-self:flex-start;margin-top:6px;cursor:pointer}
 .cform .hp{position:absolute;left:-9999px}
+.cform .ffield{display:flex;flex-direction:column;gap:6px}
+.cform .ffield > label,.cform .fchoiceset legend{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cform .fhelp{font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45}
+.cform .fchoiceset{border:0;padding:0;margin:0;min-width:0}
+.cform .fchoices{display:flex;flex-wrap:wrap;gap:12px 18px}
+.cform .fchoice{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.cform input[type=radio]{width:auto;padding:0;border:0;background:transparent}
 .cthanks{display:none;color:var(--bronze);font-size:14px;letter-spacing:.02em;text-transform:none}
 .cthanks.is-shown{display:block}
 .cthanks.cerr{color:#9b2c2c}
