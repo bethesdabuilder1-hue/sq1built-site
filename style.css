@@ -347,6 +347,9 @@ footer a:hover{color:#fff}
 .artbody .lead{font-family:'Cormorant Garamond',serif;font-size:clamp(21px,2.5vw,27px);line-height:1.42;color:var(--ink);margin-bottom:26px}
 .artbody p{margin-bottom:18px;color:var(--ink2);font-size:17px;line-height:1.72}
 .artbody h2{font-size:clamp(23px,2.9vw,32px);margin:40px 0 14px}
+.artbody h3{font-size:clamp(20px,2.3vw,26px);margin:28px 0 8px;color:var(--ink);line-height:1.2}
+.artbody h3.faq-q{font-size:clamp(20px,2.3vw,26px);margin:28px 0 8px;color:var(--ink);line-height:1.2}
+.artbody .dl{margin:8px 0 28px}
 .artbody ul{margin:0 0 18px 20px}
 .artbody li{margin-bottom:10px;color:var(--ink2);font-size:17px;line-height:1.6}
 .artbody a{color:var(--bronze);border-bottom:1px solid var(--bronze2)}

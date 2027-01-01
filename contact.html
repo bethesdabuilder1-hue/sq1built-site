@@ -173,10 +173,10 @@
     else if (heading) heading.textContent = "Tell us about your " + places[placeKey][1] + " project.";
   }
   // Record where the inquiry came from. The lot button sends from=frederick-page&topic=land.
+  var from = (params.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+  var topic = (params.get("topic") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
   var source = document.getElementById("source-page");
   if (source) {
-    var from = (params.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
-    var topic = (params.get("topic") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
     var value = "";
     if (from || topic) {
       value = [from && "from=" + from, topic && "topic=" + topic].filter(Boolean).join("; ");
@@ -189,7 +189,7 @@
     source.value = value || "direct";
   }
   if ((params.get("topic") || "").toLowerCase() === "land") {
-    if (heading) heading.textContent = "Tell us about your lot in Frederick County.";
+    if (heading) heading.textContent = from === "frederick-lot" ? "Tell us about your lot in Frederick County." : "Tell us about your lot";
     if (loc) loc.placeholder = "Town or lot location";
     if (message) message.placeholder = "Any plans or drawings you have, and when you'd like to build.";
   }
